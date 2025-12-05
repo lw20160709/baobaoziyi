@@ -1,0 +1,48 @@
+<!--index.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">宝宝好名屋</text>
+    <text class="subtitle">输入信息，获取AI生成的吉祥好名</text>
+  </view>
+
+  <form catchsubmit="formSubmit">
+    <view class="form-group">
+      <view class="label">宝宝姓氏</view>
+      <input class="input" name="surname" placeholder="请输入姓氏" />
+    </view>
+
+    <view class="form-group">
+      <view class="label">宝宝性别</view>
+      <radio-group name="gender" class="radio-group">
+        <label class="radio">
+          <radio value="男" checked="true"/>男宝
+        </label>
+        <label class="radio">
+          <radio value="女"/>女宝
+        </label>
+      </radio-group>
+    </view>
+
+    <view class="form-group">
+      <view class="label">出生日期</view>
+      <picker mode="date" value="{{date}}" start="2020-01-01" end="2030-12-31" bindchange="bindDateChange">
+        <view class="picker">
+          {{date}}
+        </view>
+      </picker>
+      <picker mode="time" value="{{time}}" start="00:00" end="23:59" bindchange="bindTimeChange" style="margin-top: 10px;">
+        <view class="picker">
+          {{time}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <view class="label">起名要求 (选填)</view>
+      <textarea class="textarea" name="requirements" placeholder="例如：希望名字响亮，避开生僻字，寓意健康快乐..." />
+    </view>
+
+    <button type="primary" formType="submit" loading="{{loading}}" class="submit-btn">开始起名</button>
+    <button class="history-btn" bindtap="goToHistory">查看历史记录</button>
+  </form>
+</view>

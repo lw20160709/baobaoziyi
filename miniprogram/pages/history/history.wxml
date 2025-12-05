@@ -1,0 +1,27 @@
+<!--pages/history/history.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">起名历史</text>
+  </view>
+
+  <block wx:if="{{historyList.length > 0}}">
+    <view class="history-list">
+      <block wx:for="{{historyList}}" wx:key="_id">
+        <view class="history-item" bindtap="viewDetail" data-item="{{item}}">
+          <view class="item-header">
+            <text class="item-surname">{{item.input.surname}}宝宝 ({{item.input.gender}})</text>
+            <text class="item-date">{{item.formatDate}}</text>
+          </view>
+          <view class="item-names">
+            <text>推荐：{{item.result.formal_names[0].name}}、{{item.result.formal_names[1].name}}...</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="empty-state">
+      <text>暂无起名记录</text>
+    </view>
+  </block>
+</view>

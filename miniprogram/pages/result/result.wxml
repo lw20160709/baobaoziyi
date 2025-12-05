@@ -1,0 +1,30 @@
+<!--pages/result/result.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">起名结果</text>
+    <text class="subtitle">以下是AI为您精心挑选的名字</text>
+  </view>
+
+  <view class="section-title">正式名字 (10个)</view>
+  <block wx:for="{{formalNames}}" wx:key="name">
+    <view class="name-card">
+      <view class="name-header">
+        <text class="name-text">{{item.name}}</text>
+        <text class="name-pinyin">{{item.pinyin}}</text>
+      </view>
+      <view class="name-meaning">{{item.meaning}}</view>
+    </view>
+  </block>
+
+  <view class="section-title">乳名/小名 (5个)</view>
+  <block wx:for="{{nicknames}}" wx:key="name">
+    <view class="name-card nickname-card">
+      <view class="name-header">
+        <text class="name-text">{{item.name}}</text>
+      </view>
+      <view class="name-meaning">{{item.meaning}}</view>
+    </view>
+  </block>
+
+  <button class="back-btn" bindtap="goBack">返回重新起名</button>
+</view>

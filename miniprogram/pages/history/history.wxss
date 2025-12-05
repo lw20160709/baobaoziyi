@@ -1,0 +1,62 @@
+/* pages/history/history.wxss */
+.container {
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.header {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.history-item {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 16px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 12px rgba(255, 126, 95, 0.08);
+  transition: transform 0.2s;
+}
+
+.history-item:active {
+  transform: scale(0.98);
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.item-surname {
+  font-size: 17px;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.item-date {
+  font-size: 13px;
+  color: #999;
+}
+
+.item-names {
+  font-size: 15px;
+  color: #666;
+  line-height: 1.4;
+}
+
+.empty-state {
+  text-align: center;
+  margin-top: 80px;
+  color: #999;
+  font-size: 16px;
+}

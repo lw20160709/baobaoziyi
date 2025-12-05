@@ -1,0 +1,94 @@
+/* pages/result/result.wxss */
+.container {
+  padding: 20px;
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+.header {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.title {
+  display: block;
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #888;
+  margin-top: 5px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin: 25px 0 15px;
+  padding-left: 12px;
+  border-left: 5px solid var(--primary-color);
+}
+
+.name-card {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 16px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 12px rgba(255, 126, 95, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative element */
+.name-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, transparent 50%, rgba(255, 126, 95, 0.1) 50%);
+  border-top-right-radius: 16px;
+}
+
+.name-header {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.name-text {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--text-color);
+  margin-right: 12px;
+}
+
+.name-pinyin {
+  font-size: 15px;
+  color: #888;
+  font-style: italic;
+}
+
+.name-meaning {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.6;
+  text-align: justify;
+}
+
+.nickname-card .name-text {
+  color: var(--secondary-color);
+}
+
+.back-btn {
+  margin-top: 40px;
+  background: #fff;
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  border-radius: 25px;
+  font-weight: bold;
+}

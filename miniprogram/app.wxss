@@ -1,0 +1,40 @@
+/** app.wxss */
+page {
+  --primary-color: #ff7e5f;
+  --secondary-color: #feb47b;
+  --text-color: #333333;
+  --bg-color: #fff5f0; /* Soft warm background */
+  --card-bg: #ffffff;
+  
+  background-color: var(--bg-color);
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica,
+    Segoe UI, Arial, Roboto, 'PingFang SC', 'miui', 'Hiragino Sans GB', 'Microsoft Yahei',
+    sans-serif;
+}
+
+.container {
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(255, 126, 95, 0.1);
+  margin-bottom: 20px;
+}
+
+.btn-primary {
+  background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+  color: white;
+  border-radius: 25px;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(255, 126, 95, 0.3);
+  border: none;
+}
+
+.btn-hover {
+  opacity: 0.9;
+  transform: scale(0.98);
+}
