@@ -4,7 +4,9 @@ const app = getApp()
 Page({
     data: {
         formalNames: [],
-        nicknames: []
+        nicknames: [],
+        showModal: false,
+        currentName: null
     },
 
     onLoad: function (options) {
@@ -18,5 +20,25 @@ Page({
 
     goBack: function () {
         wx.navigateBack();
+    },
+
+    showFortune: function (e) {
+        const index = e.currentTarget.dataset.index;
+        const name = this.data.formalNames[index];
+        this.setData({
+            currentName: name,
+            showModal: true
+        });
+    },
+
+    hideFortune: function () {
+        this.setData({
+            showModal: false,
+            currentName: null
+        });
+    },
+
+    preventBubble: function () {
+        // Prevent tap event from bubbling to mask
     }
 });

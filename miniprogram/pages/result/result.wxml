@@ -5,7 +5,7 @@
     <text class="subtitle">以下是AI为您精心挑选的名字</text>
   </view>
 
-  <view class="section-title">正式名字 (10个)</view>
+  <view class="section-title">正式名字 (4个)</view>
   <block wx:for="{{formalNames}}" wx:key="name">
     <view class="name-card">
       <view class="name-header">
@@ -13,10 +13,11 @@
         <text class="name-pinyin">{{item.pinyin}}</text>
       </view>
       <view class="name-meaning">{{item.meaning}}</view>
+      <view class="fortune-btn" bindtap="showFortune" data-index="{{index}}">查看运势详解</view>
     </view>
   </block>
 
-  <view class="section-title">乳名/小名 (5个)</view>
+  <view class="section-title">乳名/小名 (2个)</view>
   <block wx:for="{{nicknames}}" wx:key="name">
     <view class="name-card nickname-card">
       <view class="name-header">
@@ -27,4 +28,32 @@
   </block>
 
   <button class="back-btn" bindtap="goBack">返回重新起名</button>
+
+  <!-- Fortune Modal -->
+  <view class="modal-mask" wx:if="{{showModal}}" bindtap="hideFortune">
+    <view class="modal-content" catchtap="preventBubble">
+      <view class="modal-header">
+        <text class="modal-title">{{currentName.name}} - 运势详解</text>
+        <view class="close-btn" bindtap="hideFortune">×</view>
+      </view>
+      <scroll-view scroll-y class="modal-body">
+        <view class="fortune-item">
+          <view class="fortune-label">💼 事业运程</view>
+          <view class="fortune-text">{{currentName.fortune_analysis.career}}</view>
+        </view>
+        <view class="fortune-item">
+          <view class="fortune-label">❤️ 情感姻缘</view>
+          <view class="fortune-text">{{currentName.fortune_analysis.love}}</view>
+        </view>
+        <view class="fortune-item">
+          <view class="fortune-label">💪 健康体质</view>
+          <view class="fortune-text">{{currentName.fortune_analysis.health}}</view>
+        </view>
+        <view class="fortune-item">
+          <view class="fortune-label">💰 财运分析</view>
+          <view class="fortune-text">{{currentName.fortune_analysis.wealth}}</view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
 </view>

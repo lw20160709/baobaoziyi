@@ -1,7 +1,6 @@
-<!--index.wxml-->
 <view class="container">
   <view class="header">
-    <text class="title">宝宝好名屋</text>
+    <text class="title">宝宝字意</text>
     <text class="subtitle">输入信息，获取AI生成的吉祥好名</text>
   </view>
 
@@ -45,4 +44,12 @@
     <button type="primary" formType="submit" loading="{{loading}}" class="submit-btn">开始起名</button>
     <button class="history-btn" bindtap="goToHistory">查看历史记录</button>
   </form>
+
+  <!-- Loading Overlay -->
+  <view class="loading-mask" wx:if="{{loading}}">
+    <view class="loading-content">
+      <view class="loading-text">大师正在取名中...</view>
+      <progress percent="{{progress}}" stroke-width="6" activeColor="#ff5722" backgroundColor="#f0f0f0" border-radius="3" />
+    </view>
+  </view>
 </view>
